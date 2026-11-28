@@ -27,9 +27,16 @@
 // ---------------------------------------------------------------------------
 template <typename T, typename Compare = std::less<T>>
 void insertionSort(std::vector<T>& v, Compare comp = Compare()) {
-    // TODO
-    (void)v;
-    (void)comp;
+    // DONE
+    for (size_t i = 1; i < v.size(); ++i) {
+        for (size_t j = i; j > 0; --j) {
+            if (comp(v[j], v[j - 1])) {
+                std::swap(v[j], v[j - 1]);
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -39,9 +46,15 @@ void insertionSort(std::vector<T>& v, Compare comp = Compare()) {
 // ---------------------------------------------------------------------------
 template <typename T, typename Compare = std::less<T>>
 void selectionSort(std::vector<T>& v, Compare comp = Compare()) {
-    // TODO
-    (void)v;
-    (void)comp;
+    // DONE
+    for (size_t i = 0; i < v.size(); ++i) {
+        size_t min_index = i;
+        for (size_t j = i; j < v.size(); ++j) {
+            if (comp(v[j], v[min_index]))
+                min_index = j;
+        }
+        std::swap(v[i], v[min_index]);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -53,9 +66,24 @@ void selectionSort(std::vector<T>& v, Compare comp = Compare()) {
 // ---------------------------------------------------------------------------
 template <typename T>
 long long bubbleSort(std::vector<T>& v) {
-    // TODO
-    (void)v;
-    return 0;
+    // DONE
+    long long number_of_swap = 0;
+    size_t n = v.size();
+    bool swapped = true;
+
+    while (swapped) {
+        swapped = false;
+        for (size_t i = 0; i < n - 1; ++i) {
+            if (v[i] > v[i + 1]) {
+                std::swap(v[i] , v[i + 1]);
+                swapped = true;
+                ++number_of_swap;
+            }
+        }
+        --n;
+    }
+
+    return number_of_swap;
 }
 
 // ---------------------------------------------------------------------------
@@ -67,9 +95,18 @@ long long bubbleSort(std::vector<T>& v) {
 // ---------------------------------------------------------------------------
 template <typename T, typename Compare = std::less<T>>
 void shellSort(std::vector<T>& v, Compare comp = Compare()) {
-    // TODO
-    (void)v;
-    (void)comp;
+    // DONE
+    std::vector<size_t> gaps = {701, 301, 132, 57, 23, 10, 4, 1};
+    for (size_t gap : gaps) {
+        for (size_t i = gap; i < v.size(); ++i) {
+            T temp = v[i];
+            size_t j = i;
+            for (; (j >= gap) && comp(temp, v[j - gap]); j -= gap) {
+                v[j] = v[j - gap];
+            }
+            v[j] = temp;
+        }
+    }
 }
 
 #endif // SIMPLE_SORTS_HPP
