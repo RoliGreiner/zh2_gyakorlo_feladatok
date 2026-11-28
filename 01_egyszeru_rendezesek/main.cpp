@@ -179,6 +179,14 @@ TEST("bubbleSort: rendez és visszaadja a cserék számát") {
     long long swapsD = bubbleSort(d);
     CHECK_EQ(toStr(d), "[1, 1, 2, 2]");
     CHECK_EQ(swapsD, 4LL);
+
+    std::vector<int> one{7};
+    CHECK_EQ(bubbleSort(one), 0LL);
+    CHECK_EQ(toStr(one), "[7]");
+
+    std::vector<int> empty;
+    CHECK_EQ(bubbleSort(empty), 0LL);
+    CHECK_EQ(empty.size(), 0u);
 }
 
 TEST("bubbleSort: cserék száma = inverziók száma") {

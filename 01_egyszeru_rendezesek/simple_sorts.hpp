@@ -5,6 +5,8 @@
 #include <functional>
 #include <utility>
 #include <vector>
+#include <cmath>
+#include <algorithm>
 
 // ===========================================================================
 //  1. gyakorló feladat: Egyszerű rendezések
@@ -73,8 +75,8 @@ long long bubbleSort(std::vector<T>& v) {
 
     while (swapped) {
         swapped = false;
-        for (size_t i = 0; i < n - 1; ++i) {
-            if (v[i] > v[i + 1]) {
+        for (size_t i = 0; i + 1 < n; ++i) {
+            if (v[i + 1] < v[i]) {
                 std::swap(v[i] , v[i + 1]);
                 swapped = true;
                 ++number_of_swap;
@@ -96,7 +98,13 @@ long long bubbleSort(std::vector<T>& v) {
 template <typename T, typename Compare = std::less<T>>
 void shellSort(std::vector<T>& v, Compare comp = Compare()) {
     // DONE
-    std::vector<size_t> gaps = {701, 301, 132, 57, 23, 10, 4, 1};
+    std::vector<size_t> gaps;
+    for (int i = 1; 0.839531 * std::pow(2.31842, i) <= v.size(); ++i) {
+        gaps.push_back(0.839531 * std::pow(2.31842, i));
+    }
+    std::reverse(gaps.begin(), gaps.end());
+
+
     for (size_t gap : gaps) {
         for (size_t i = gap; i < v.size(); ++i) {
             T temp = v[i];

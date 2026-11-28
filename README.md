@@ -13,19 +13,19 @@ hasítás, piros-fekete fák és a 2-3 fa definíciója. Minden feladat mappáj�
 
 ## Feladatok
 
-| #  | Mappa                         | Téma                                                              | Tesztek |
-|----|-------------------------------|-------------------------------------------------------------------|:------:|
-| 1  | `01_egyszeru_rendezesek`      | beszúró, kiválasztó, buborék- és Shell-rendezés                    | 12 |
-| 2  | `02_osszefesulo_rendezes`     | összefésülés, rekurzív és iteratív merge sort, inverziók száma     | 12 |
-| 3  | `03_gyorsrendezes`            | felosztás, háromutas felosztás, quicksort, quickselect             | 14 |
-| 4  | `04_kupacrendezes`            | süllyesztés, kupacépítés, heapsort, prioritási sor, k legnagyobb   | 14 |
-| 5  | `05_linearis_rendezesek`      | leszámláló, számjegyes (radix) és edényrendezés                    | 11 |
-| 6  | `06_hasitas_lancolassal`      | hasítótábla láncolással (map), újrahasítás                         | 10 |
-| 7  | `07_hasitas_nyilt_cimzessel`  | nyílt címzés, lineáris próbálás, sírkövek                          | 10 |
-| 8  | `08_fa_definiciok`            | piros-fekete fa és 2-3 fa definíciójának ellenőrzése, korlátok     | 11 |
-| 9  | `09_piros_fekete_fa`          | piros-fekete fa: beszúrás forgatásokkal (bónusz: törlés)           | 13 |
-| 10 | `10_radix_rendezes`           | radix sort: tetszőleges alap, LSD/MSD sztringekre, több kulcs      | 16 |
-| 11 | `11_rendezes_es_hasitas`      | rendezés + hasítás: gyakoriság, anagrammák, számsorozat, top-k     | 14 |
+| #  | Feladat                        | Téma                                                            | Tesztek |
+|----|--------------------------------|------------------------------------------------------------------|:------:|
+| 1  | `f01_egyszeru_rendezesek`      | beszúró, kiválasztó, buborék- és Shell-rendezés                    | 12 |
+| 2  | `f02_osszefesulo_rendezes`     | összefésülés, rekurzív és iteratív merge sort, inverziók száma     | 12 |
+| 3  | `f03_gyorsrendezes`            | felosztás, háromutas felosztás, quicksort, quickselect             | 14 |
+| 4  | `f04_kupacrendezes`            | süllyesztés, kupacépítés, heapsort, prioritási sor, k legnagyobb   | 14 |
+| 5  | `f05_linearis_rendezesek`      | leszámláló, számjegyes (radix) és edényrendezés                    | 11 |
+| 6  | `f06_hasitas_lancolassal`      | hasítótábla láncolással (map), újrahasítás                         | 10 |
+| 7  | `f07_hasitas_nyilt_cimzessel`  | nyílt címzés, lineáris próbálás, sírkövek                          | 10 |
+| 8  | `f08_fa_definiciok`            | piros-fekete fa és 2-3 fa definíciójának ellenőrzése, korlátok     | 11 |
+| 9  | `f09_piros_fekete_fa`          | piros-fekete fa: beszúrás forgatásokkal (bónusz: törlés)           | 13 |
+| 10 | `f10_radix_rendezes`           | radix sort: tetszőleges alap, LSD/MSD sztringekre, több kulcs      | 16 |
+| 11 | `f11_rendezes_es_hasitas`      | rendezés + hasítás: gyakoriság, anagrammák, számsorozat, top-k     | 14 |
 
 A feladatok egymástól függetlenek, tetszőleges sorrendben megoldhatók.
 Megoldásokat a csomag nem tartalmaz.
