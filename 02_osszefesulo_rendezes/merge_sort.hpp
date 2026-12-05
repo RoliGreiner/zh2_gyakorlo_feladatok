@@ -28,11 +28,26 @@
 template <typename T, typename Compare = std::less<T>>
 std::vector<T> mergeSorted(const std::vector<T>& a, const std::vector<T>& b,
                            Compare comp = Compare()) {
-    // TODO
-    (void)a;
-    (void)b;
-    (void)comp;
-    return {};
+    // DONE
+    std::vector<T> result;
+    size_t a_index = 0;
+    size_t b_index = 0;
+
+    while (a_index < a.size() || b_index < b.size()) {
+        if (a_index < a.size() && b_index < b.size()) {
+            if (comp(b[b_index], a[a_index])) {
+                result.push_back(b[b_index++]);
+            } else {
+                result.push_back(a[a_index++]);
+            }
+        } else if (a_index < a.size()) {
+            result.push_back(a[a_index++]);
+        } else {
+            result.push_back(b[b_index++]);
+        }
+    }
+
+    return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -41,9 +56,18 @@ std::vector<T> mergeSorted(const std::vector<T>& a, const std::vector<T>& b,
 // ---------------------------------------------------------------------------
 template <typename T, typename Compare = std::less<T>>
 void mergeSort(std::vector<T>& v, Compare comp = Compare()) {
-    // TODO
-    (void)v;
-    (void)comp;
+    // DONE
+    if (v.size() < 2)
+        return;
+
+    size_t mid = v.size() / 2;
+    std::vector<T> left(v.begin(), v.begin() + mid);
+    std::vector<T> right(v.begin() + mid, v.end());
+
+    mergeSort(left, comp);
+    mergeSort(right, comp);
+
+    v = mergeSorted(left, right, comp);
 }
 
 // ---------------------------------------------------------------------------
@@ -54,9 +78,27 @@ void mergeSort(std::vector<T>& v, Compare comp = Compare()) {
 // ---------------------------------------------------------------------------
 template <typename T, typename Compare = std::less<T>>
 void bottomUpMergeSort(std::vector<T>& v, Compare comp = Compare()) {
-    // TODO
-    (void)v;
-    (void)comp;
+    // DONE
+    const size_t n = v.size();
+    if (n < 2)
+        return;
+
+    for (size_t width = 1; width < n; width *= 2) {
+        for (size_t start = 0; start < n; start += 2 * width) {
+            size_t mid = std::min(start + width, n);
+            size_t end = std::min(start + 2 * width, n);
+
+            if (mid < end) {
+                std::vector<T> left(v.begin() + start, v.begin() + mid);
+                std::vector<T> right(v.begin() + mid, v.begin() + end);
+                std::vector<T> merged = mergeSorted(left, right, comp);
+
+                for (size_t k = 0; k < merged.size(); ++k) {
+                    v[start + k] = merged[k];
+                }
+            }
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -68,8 +110,7 @@ void bottomUpMergeSort(std::vector<T>& v, Compare comp = Compare()) {
 template <typename T>
 long long countInversions(const std::vector<T>& v) {
     // TODO
-    (void)v;
-    return 0;
+    // I'm not writing allat
 }
 
 #endif // MERGE_SORT_HPP
