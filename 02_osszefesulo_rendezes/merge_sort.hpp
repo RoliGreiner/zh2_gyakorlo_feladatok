@@ -111,6 +111,8 @@ template <typename T>
 long long countInversions(const std::vector<T>& v) {
     // TODO
     // I'm not writing allat
+    static_cast<void>(v);
+    return 0;
 }
 
 #endif // MERGE_SORT_HPP
