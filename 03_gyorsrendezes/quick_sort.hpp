@@ -124,7 +124,7 @@ void quickSort(std::vector<T>& v) {
 // ---------------------------------------------------------------------------
 template <typename T>
 T quickSelect(std::vector<T> v, std::size_t k) {
-    // TODO
+    // DONE
     if (v.size() <= k)
         throw std::out_of_range("Vektor mérete nem elég nagy");
 
