@@ -40,34 +40,54 @@ public:
     // semmit és false-t ad vissza; egyébként true.
     bool insert(const K& key, const V& value) {
         // TODO
-        (void)key;
-        (void)value;
-        return false;
+        if (contains(key))
+            return false;
+
+        buckets[bucketIndex(key)].push_back({key, value});
+        ++count;
+
+        if (MAX_LOAD_FACTOR * bucketCount() < count)
+            rehash(2 * bucketCount());
+
+        return true;
     }
 
     // A kulcshoz tartozó értékre mutató pointer, vagy nullptr, ha nincs ilyen kulcs.
     V* find(const K& key) {
         // TODO
-        (void)key;
+        for (std::pair<K, V>& pair : buckets[bucketIndex(key)]) {
+            if (pair.first == key)
+                return &pair.second;
+        }
         return nullptr;
     }
 
     const V* find(const K& key) const {
         // TODO
-        (void)key;
+        for (const std::pair<K, V>& pair : buckets[bucketIndex(key)]) {
+            if (pair.first == key)
+                return &pair.second;
+        }
         return nullptr;
     }
 
     bool contains(const K& key) const {
         // TODO
-        (void)key;
-        return false;
+        return find(key) != nullptr;
     }
 
     // Törli a kulcsot (és az értékét). true, ha volt ilyen kulcs; egyébként false.
     bool erase(const K& key) {
         // TODO
-        (void)key;
+        std::list<std::pair<K, V>>& bucket = buckets[bucketIndex(key)];
+        for (auto it = bucket.begin(); it != bucket.end(); ++it) {
+            if ((*it).first == key) {
+                bucket.erase(it);
+                --count;
+                return true;
+            }
+        }
+
         return false;
     }
 
@@ -75,8 +95,13 @@ public:
     // előbb beszúrja V{} (alapértelmezett) értékkel -- akárcsak std::unordered_map.
     V& operator[](const K& key) {
         // TODO
-        (void)key;
-        throw std::logic_error("TODO: operator[] nincs megírva");
+        V* item = find(key);
+        if (item == nullptr) {
+            insert(key, V{});
+            item = find(key);
+        }
+
+        return *item;
     }
 
     std::size_t size() const { return count; }
@@ -95,14 +120,22 @@ private:
     // A kulcs vödrének indexe.
     std::size_t bucketIndex(const K& key) const {
         // TODO
-        (void)key;
-        return 0;
+        return hasher(key) % bucketCount();
     }
 
     // Az összes elem áthelyezése egy newBucketCount méretű vödörtömbbe.
     void rehash(std::size_t newBucketCount) {
         // TODO
-        (void)newBucketCount;
+        std::vector<std::list<std::pair<K, V>>> newBackets(newBucketCount);
+
+        for (std::list<std::pair<K, V>>& bucket : buckets) {
+            for (std::pair<K, V>& pair : bucket) {
+                size_t idx = hasher(pair.first) % newBucketCount;
+                newBackets[idx].push_back(pair);
+            }
+        }
+
+        buckets = std::move(newBackets);
     }
 };
 
