@@ -32,11 +32,20 @@
 // ---------------------------------------------------------------------------
 template <typename T>
 int partition(std::vector<T>& v, int lo, int hi) {
-    // TODO
-    (void)v;
-    (void)lo;
-    (void)hi;
-    return -1;
+    // DONE
+    const T pivot = v[hi];
+
+    int i = lo - 1;
+    for (int j = lo; j < hi; ++j) {
+        if (v[j] < pivot) {
+            ++i;
+            std::swap(v[i], v[j]);
+        }
+    }
+
+    std::swap(v[++i], v[hi]);
+
+    return i;
 }
 
 // ---------------------------------------------------------------------------
@@ -50,11 +59,26 @@ int partition(std::vector<T>& v, int lo, int hi) {
 // ---------------------------------------------------------------------------
 template <typename T>
 std::pair<int, int> threeWayPartition(std::vector<T>& v, int lo, int hi) {
-    // TODO
-    (void)v;
-    (void)lo;
-    (void)hi;
-    return {-1, -1};
+    // DONE
+    const T pivot = v[hi];
+    int lt = lo;
+    int i = lo;
+    int gt = hi;
+
+    while (i <= gt) {
+        if (v[i] < pivot) {
+            std::swap(v[lt], v[i]);
+            ++lt;
+            ++i;
+        } else if (pivot < v[i]) {
+            std::swap(v[i], v[gt]);
+            --gt;
+        } else {
+            ++i;
+        }
+    }
+
+    return {lt, gt};
 }
 
 // ---------------------------------------------------------------------------
@@ -63,9 +87,32 @@ std::pair<int, int> threeWayPartition(std::vector<T>& v, int lo, int hi) {
 //  sok egyenlő elemet tartalmazó bemenetre se fusson négyzetes ideig.
 // ---------------------------------------------------------------------------
 template <typename T>
+void quickSortRange(std::vector<T>& v, int lo, int hi, std::mt19937 gen) {
+    while (lo < hi) {
+        std::uniform_int_distribution<int> dist(lo, hi);
+        int r = dist(gen);
+        std::swap(v[r], v[hi]);
+
+        std::pair<int, int> line = threeWayPartition(v, lo, hi);
+
+        if (line.first - lo < hi - line.second) {
+            quickSortRange(v, lo, line.first - 1, gen);
+            lo = line.second + 1;
+        } else {
+            quickSortRange(v, line.second + 1, hi, gen);
+            hi = line.first - 1;
+        }
+    }
+}
+
+template <typename T>
 void quickSort(std::vector<T>& v) {
-    // TODO
-    (void)v;
+    // DONE
+    if (v.size() < 2)
+        return;
+
+    std::mt19937 gen(std::random_device{}());
+    quickSortRange(v, 0, v.size() - 1, gen);
 }
 
 // ---------------------------------------------------------------------------
@@ -78,9 +125,30 @@ void quickSort(std::vector<T>& v) {
 template <typename T>
 T quickSelect(std::vector<T> v, std::size_t k) {
     // TODO
-    (void)v;
-    (void)k;
-    return T{};
+    if (v.size() <= k)
+        throw std::out_of_range("Vektor mérete nem elég nagy");
+
+    std::mt19937 gen(std::random_device{}());
+
+    int lo = 0;
+    int hi = v.size() - 1;
+    int kk = static_cast<int>(k);
+
+    while (true) {
+        std::uniform_int_distribution<int> dist(lo, hi);
+        int r = dist(gen);
+        std::swap(v[r], v[hi]);
+
+        std::pair<int, int> line = threeWayPartition(v, lo, hi);
+
+        if (kk < line.first) {
+            hi = line.first - 1;
+        } else if (line.second < kk) {
+            lo = line.second + 1;
+        } else {
+            return v[kk];
+        }
+    }
 }
 
 #endif // QUICK_SORT_HPP
